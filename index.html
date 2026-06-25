@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Community Tracker · Pidgin + English</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+</head>
+<body>
+    <div class="app-wrapper">
+        <div class="card">
+            <!-- Header -->
+            <div class="top-bar">
+                <div class="logo">
+                    <h1><i class="fas fa-shield-halved"></i>Community Tracker</h1>
+                    <div class="sub">
+                        <i class="fas fa-map-pin"></i> Infrastructure & Security
+                        <span class="sep">•</span>
+                        <i class="fas fa-flag"></i> Pidgin + English
+                        <span class="demo-badge"><i class="fas fa-database"></i> demo DB</span>
+                    </div>
+                </div>
+                <div class="lang-pill">
+                    <i class="fas fa-language"></i> Eng / Pidgin
+                    <i class="fas fa-circle" style="color:#27ae60; font-size:0.5rem; margin-left:4px;"></i>
+                </div>
+            </div>
+
+            <!-- Nav -->
+            <div class="nav-links">
+                <a href="#"><i class="fas fa-house"></i> Home</a>
+                <a href="#"><i class="fas fa-triangle-exclamation"></i> Report</a>
+                <a href="#"><i class="fas fa-map-location-dot"></i> Map</a>
+                <a href="#" class="admin"><i class="fas fa-user-gear"></i> Admin</a>
+            </div>
+
+            <!-- Pidgin Banner -->
+            <div class="pidgin-banner">
+                <i class="fas fa-comment-dots"></i>
+                <span><strong>Pidgin twist:</strong> "Na so we dey do am" — report any wahala for your area. Make we fix am together.</span>
+                <span class="badge"><i class="fas fa-microphone"></i> speak am</span>
+            </div>
+
+            <!-- Form -->
+            <div class="form-title">
+                <i class="fas fa-pen-to-square"></i> Report a Problem
+                <span class="counter-badge"><i class="fas fa-cloud-upload-alt"></i> live</span>
+            </div>
+
+            <form id="incidentForm">
+                <div class="form-group">
+                    <label for="assetType"><i class="fas fa-building"></i> Asset Type (wetin be di problem?)</label>
+                    <select id="assetType" required>
+                        <option value="">— Select —</option>
+                        <option value="Road / Bridge">Road / Bridge (road don spoil)</option>
+                        <option value="Water / Pipe">Water / Pipe (water no dey)</option>
+                        <option value="Electricity / Pole">Electricity / Pole (light don cut)</option>
+                        <option value="Security / Police">Security / Police post (insecurity)</option>
+                        <option value="Waste / Drainage">Waste / Drainage (dirty dey)</option>
+                        <option value="Other">Other (na so)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="location"><i class="fas fa-location-dot"></i> Location (where e happen?)</label>
+                    <input type="text" id="location" placeholder="e.g., Lagos, Ibadan, Port Harcourt ..." required />
+                </div>
+
+                <div class="form-group">
+                    <label for="issueDesc"><i class="fas fa-message"></i> Issue Description (tell us wetin happen)</label>
+                    <textarea id="issueDesc" placeholder="Explain the problem... (you fit use English or Pidgin)" required></textarea>
+                </div>
+
+                <!-- Microphone -->
+                <div class="mic-row">
+                    <i class="fas fa-microphone"></i>
+                    <button type="button" id="micBtn" class="mic-btn"><i class="fas fa-circle"></i> Speak</button>
+                    <span class="mic-status" id="micStatus">Tap to speak (Pidgin/English)</span>
+                    <span class="lang-tags">
+                        <span><i class="fas fa-flag"></i> Pidgin</span>
+                        <span><i class="fas fa-flag"></i> English</span>
+                    </span>
+                </div>
+
+                <button type="button" id="reviewBtn" class="review-btn">
+                    <i class="fas fa-eye"></i> Review before sending
+                </button>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Submit Report
+                    <span class="submit-badge">✔️</span>
+                </button>
+            </form>
+
+            <!-- Report List -->
+            <div class="report-list" id="reportList">
+                <h3>
+                    <i class="fas fa-list-check"></i> Recent Reports
+                    <span class="live-dot"></span>
+                    <span class="report-count" id="reportCount">(0)</span>
+                </h3>
+                <div id="reportsContainer">
+                    <div class="empty-msg"><i class="fas fa-inbox"></i> No reports yet. Make you report something!</div>
+                </div>
+            </div>
+
+            <div class="footer-note">
+                <span><i class="fas fa-check-circle" style="color:#2c7a7b;"></i> "We go respond sharp sharp"</span>
+                <span><i class="fas fa-people-group"></i> Community Security Network</span>
+                <span><i class="fas fa-phone"></i> 080-HELP-NAIJA</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div id="reviewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-clipboard-check"></i> Review your report</h3>
+                <button id="closeModalBtn" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body" id="reviewBody">
+                <p><strong>Asset:</strong> <span id="reviewAsset"></span></p>
+                <p><strong>Location:</strong> <span id="reviewLocation"></span></p>
+                <p><strong>Description:</strong> <span id="reviewDesc"></span></p>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelReviewBtn" class="cancel-btn"><i class="fas fa-arrow-left"></i> Go back</button>
+                <button id="confirmSubmitBtn" class="confirm-btn"><i class="fas fa-check"></i> Confirm & Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
